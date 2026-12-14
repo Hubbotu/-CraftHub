@@ -1,0 +1,14 @@
+## Interface: 120107
+## Title: CraftHub: Toys
+## Notes: CraftHub module - crafted toys: production cost, profit, quantity calculator and Auctionator shopping lists.
+## Author: ZamestoTV
+## Version: 1.0.0
+## Dependencies: CraftHub
+## X-CraftHub-Module: Toys
+## X-CraftHub-Title: Toys
+## SavedVariables: CraftHubToysDB
+## IconTexture: 1392562
+
+Data.lua
+Locale.lua
+Toys.lua

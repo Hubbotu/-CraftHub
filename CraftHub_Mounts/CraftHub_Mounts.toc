@@ -1,0 +1,17 @@
+## Interface: 120107
+## Title: CraftHub: Mounts
+## Notes: CraftHub module - crafted mounts: production cost, profit, quantity calculator and Auctionator shopping lists.
+## Author: ZamestoTV
+## Version: 1.0.0
+## Dependencies: CraftHub
+## X-CraftHub-Module: Mounts
+## X-CraftHub-Title: Mounts
+## SavedVariables: CraftHubMountsDB
+## IconTexture: 236236
+
+## Category-enUS: Addons ZamestoTV
+## Category-ruRU: Аддоны ZamestoTV
+
+Data.lua
+Locale.lua
+Mounts.lua

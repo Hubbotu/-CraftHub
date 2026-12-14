@@ -1,0 +1,17 @@
+## Interface: 120107
+## Title: CraftHub: Lumber
+## Notes: CraftHub module - lumber profitability by expansion and profession.
+## Author: CraftHub
+## Version: 1.0.0
+## Dependencies: CraftHub
+## X-CraftHub-Module: Lumber
+## X-CraftHub-Title: Lumber
+## SavedVariables: CraftHubLumberDB
+## IconTexture: 7467222
+
+## Category-enUS: Addons ZamestoTV
+## Category-ruRU: Аддоны ZamestoTV
+
+Data.lua
+Locale.lua
+Lumber.lua
