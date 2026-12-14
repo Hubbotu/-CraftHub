@@ -136,6 +136,8 @@ end
 
 -------------------------------------------------------------------------------
 -- Module detection
+-- A module is any addon whose TOC contains "## X-CraftHub-Module: <id>".
+-- Modules register themselves (UI panel etc.) with CraftHub:RegisterModule().
 -------------------------------------------------------------------------------
 function CH:RegisterModule(addon, def)
     def.addon = addon

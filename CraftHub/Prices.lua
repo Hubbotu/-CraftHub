@@ -1,3 +1,4 @@
+-- Price providers: Auctionator and Oribos Exchange (same OEMarketInfo call used in Profession.lua)
 local CH = CraftHub
 local P = {}
 CH.Price = P
