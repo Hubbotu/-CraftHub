@@ -10,6 +10,8 @@ ns.PROFESSIONS = {
     engineering    = { icon = 4620673 },
 }
 
+-- Ingredient format: { itemID, iconID, quantity }
+-- Entry: prof, item, icon, ing, optional faction ("Alliance"/"Horde"), optional recipe/recipeIcon
 ns.ENTRIES = {
     -- Leatherworking
     { prof = "leatherworking", item = 129958, icon = 1392562, ing = {
@@ -40,7 +42,8 @@ ns.ENTRIES = {
         { 130181, 1379196, 3 }, { 130182, 1379195, 3 }, { 130183, 1379198, 3 },
         { 124444, 1394959, 10 } } },
     { prof = "jewelcrafting", item = 130254, icon = 1379222, ing = {
-        { 130172, 1379193, 10 }, { 130175, 1379190, 10 } } },
+        { 130172, 1379193, 10 }, { 130175, 1379190, 10 },
+        { 124124, 1417744, 1 } } },
     { prof = "jewelcrafting", item = 193032, icon = 133302, ing = {
         { 193053, 132923, 75 }, { 201405, 237419, 2 }, { 192852, 4555569, 1 },
         { 193368, 1003598, 15 }, { 193929, 4549301, 10 } } },
@@ -57,7 +60,8 @@ ns.ENTRIES = {
         { 210933, 5704419, 30 }, { 210936, 5735005, 30 }, { 213756, 442737, 200 } } },
     -- Enchanting
     { prof = "enchanting", item = 128536, icon = 425951, ing = {
-        { 124442, 1379176, 1 }, { 124440, 1379175, 100 } } },
+        { 124442, 1379176, 1 }, { 124440, 1379175, 100 },
+        { 124124, 1417744, 5 } } },
     { prof = "enchanting", item = 186973, icon = 3528282, ing = {
         { 172230, 3528445, 2 }, { 172231, 3528446, 2 } } },
     { prof = "enchanting", item = 200469, icon = 1379181, ing = {
@@ -168,14 +172,28 @@ ns.ENTRIES = {
         { 253303, 6383560, 3 }, { 243574, 7548994, 1 }, { 243581, 7548991, 1 } } },
 }
 
+-- Fixed prices (in copper). They replace the auction price when costing an ingredient.
+-- Set a value to nil / remove the line to go back to the auction price.
 local GOLD, SILVER = 10000, 100
 ns.FIXED_PRICES = {
     [198615] = 7 * GOLD + 50 * SILVER,   -- 7g 50s
 }
+-- Keep fixed-price items in the Auctionator shopping list? (false = only items bought on the AH)
 ns.FIXED_IN_SHOPPING_LIST = true
 
+-- Soulbound (character-bound) reagents. They cannot be bought on the AH, so they are
+-- NOT counted in the production cost (unless you also give them a fixed price above),
+-- are marked "bound" in the ingredient list, and are never added to Auctionator shopping lists.
+ns.BOUND = {
+    [124124] = true,
+}
+
+-- Intermediate crafts that are not products themselves (produces 1 per craft):
+-- [itemID] = { { ingredientID, iconID, qty }, ... }
 ns.EXTRA_CRAFTS = {}
 
+-- Derived: unique keys + "item is craftable from these ingredients" map.
+-- An ingredient that is itself a product above is costed as min(auction price, craft cost).
 ns.CRAFTS = {}
 for id, list in pairs(ns.EXTRA_CRAFTS) do ns.CRAFTS[id] = list end
 for i, e in ipairs(ns.ENTRIES) do

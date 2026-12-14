@@ -36,8 +36,10 @@ end
 
 -------------------------------------------------------------------------------
 -- Costing. An ingredient that can be crafted (ns.CRAFTS) is costed as the
+-- cheaper of "buy on AH" and "craft from its own materials".
 -------------------------------------------------------------------------------
 local function UnitCost(id, depth)
+    if ns.BOUND[id] then return ns.FIXED_PRICES[id] or 0, "bound" end   -- soulbound: not bought on the AH
     local buy = ns.FIXED_PRICES[id] or CH.Price:Get(id)   -- fixed price wins over the AH price
     local list = ns.CRAFTS[id]
     local craft
@@ -63,7 +65,7 @@ local function Analyze(e)
         local unit, route, list = UnitCost(ing[1], 0)
         if unit then cost = cost + unit * ing[3] else complete = false end
         ings[#ings + 1] = { id = ing[1], icon = ing[2], qty = ing[3], unit = unit, route = route, list = list,
-            fixed = ns.FIXED_PRICES[ing[1]] ~= nil }
+            fixed = ns.FIXED_PRICES[ing[1]] ~= nil, bound = ns.BOUND[ing[1]] ~= nil }
     end
     local sell, source = CH.Price:Get(e.item)
     if sell and CH.db.ahCut then sell = sell * 0.95 end
@@ -81,6 +83,7 @@ local function Qty(e) return (DB and DB.qty[e.key]) or 1 end
 -- Auctionator shopping list
 -------------------------------------------------------------------------------
 local function Flatten(id, qty, mats, order, depth)
+    if ns.BOUND[id] then return end   -- soulbound reagents are never put on a shopping list
     local _, route, list = UnitCost(id, depth)
     if route == "craft" and list then
         for _, sub in ipairs(list) do Flatten(sub[1], sub[3] * qty, mats, order, depth + 1) end
@@ -212,7 +215,10 @@ local function CreateCell(row)
         if not ing then return end
         GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
         if not pcall(GameTooltip.SetItemByID, GameTooltip, ing.id) then GameTooltip:ClearLines() end
-        if ing.fixed and ing.route ~= "craft" then
+        if ing.bound then
+            GameTooltip:AddLine(" ")
+            GameTooltip:AddLine(T("tip_bound"), 1, 0.67, 0.33, true)
+        elseif ing.fixed and ing.route ~= "craft" then
             GameTooltip:AddLine(" ")
             GameTooltip:AddDoubleLine(T("tip_fixed"), CH:FormatMoney(ns.FIXED_PRICES[ing.id]), 1, 0.8, 0.33, 1, 1, 1)
         end
@@ -366,11 +372,12 @@ local function UpdateRightRow(row, d)
             local total = ing.qty * q
             local n = ItemName(ing.id) or ("item:" .. ing.id)
             local s = total .. "x " .. n
-            if ing.route == "craft" then s = s .. " |cff88ccff[" .. T("craft") .. "]|r"
+            if ing.bound then s = s .. " |cffffaa55[" .. T("bound") .. "]|r"
+            elseif ing.route == "craft" then s = s .. " |cff88ccff[" .. T("craft") .. "]|r"
             elseif ing.fixed then s = s .. " |cffffcc55[" .. T("fixed") .. "]|r" end
             c.icon:SetTexture(ing.icon)
             c.text:SetText(s)
-            c.price:SetText(ing.unit and CH:FormatMoney(ing.unit * total) or "|cff888888-|r")
+            c.price:SetText(ing.bound and ("|cffffaa55" .. T("bound") .. "|r") or (ing.unit and CH:FormatMoney(ing.unit * total) or "|cff888888-|r"))
             c:Show()
         else
             c.ing = nil

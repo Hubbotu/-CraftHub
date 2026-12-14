@@ -2,6 +2,8 @@ local CH = CraftHub
 if not CH then return end
 
 CH:AddLocale("Toys", "enUS", {
+    bound = "bound",
+    tip_bound = "Soulbound reagent: cannot be bought on the Auction House. Not included in the cost and never added to shopping lists.",
     title = "Toys", all = "All",
     prof_tailoring = "Tailoring", prof_engineering = "Engineering", prof_blacksmithing = "Blacksmithing",
     prof_jewelcrafting = "Jewelcrafting", prof_alchemy = "Alchemy",
@@ -26,6 +28,8 @@ CH:AddLocale("Toys", "enUS", {
 })
 
 CH:AddLocale("Toys", "deDE", {
+    bound = "gebunden",
+    tip_bound = "Seelengebundene Zutat: nicht im Auktionshaus erhältlich. Nicht in den Kosten enthalten und nie in Einkaufslisten.",
     title = "Spielzeug", all = "Alle",
     prof_tailoring = "Schneiderei", prof_engineering = "Ingenieurskunst", prof_blacksmithing = "Schmiedekunst",
     prof_jewelcrafting = "Juwelenschleifen", prof_alchemy = "Alchemie",
@@ -50,6 +54,8 @@ CH:AddLocale("Toys", "deDE", {
 })
 
 CH:AddLocale("Toys", "ruRU", {
+    bound = "персон.",
+    tip_bound = "Персональный реагент: нельзя купить на аукционе. Не входит в затраты и никогда не попадает в список покупок.",
     title = "Игрушки", all = "Все",
     prof_tailoring = "Портняжное дело", prof_engineering = "Инженерное дело", prof_blacksmithing = "Кузнечное дело",
     prof_jewelcrafting = "Ювелирное дело", prof_alchemy = "Алхимия",
