@@ -1,6 +1,19 @@
 local CH = CraftHub
 
 CH:AddLocale("core", "enUS", {
+    minimap_show = "Show minimap button",
+    mm_left = "Left click: open / close", mm_right = "Right click: settings", mm_drag = "Drag: move icon",
+    wq_title = "World Quests",
+    wq_subtitle = "Legion world quests that reward Blood of Sargeras",
+    wq_refresh = "Refresh", wq_done_shown = "Completed: shown", wq_done_hidden = "Completed: hidden",
+    wq_updated = "Updated %s", wq_scanning = "Scanning...",
+    wq_never = "Not scanned yet. The list updates automatically 30 seconds after login; press Refresh to update it now.",
+    wq_none = "No matching world quests right now.",
+    wq_left = "%d quests left", wq_alltime = "all time: %s",
+    wq_reward = "Reward", wq_objectives = "Requirements", wq_loading = "loading...", wq_no_obj = "no objective data yet",
+    wq_elite = "Elite", wq_time = "Time left",
+    wq_tip_click = "Click: track quest and open the map", wq_tip_zone = "Click: open the zone map",
+    wq_item = "Blood of Sargeras",
     title = "CraftHub",
     settings = "Settings",
     language = "Language",
@@ -35,6 +48,19 @@ CH:AddLocale("core", "enUS", {
 })
 
 CH:AddLocale("core", "deDE", {
+    minimap_show = "Minikarten-Button anzeigen",
+    mm_left = "Linksklick: öffnen / schließen", mm_right = "Rechtsklick: Einstellungen", mm_drag = "Ziehen: Symbol verschieben",
+    wq_title = "Weltquests",
+    wq_subtitle = "Legion-Weltquests mit Belohnung Blut von Sargeras",
+    wq_refresh = "Aktualisieren", wq_done_shown = "Abgeschlossen: angezeigt", wq_done_hidden = "Abgeschlossen: ausgeblendet",
+    wq_updated = "Aktualisiert %s", wq_scanning = "Suche läuft...",
+    wq_never = "Noch nicht durchsucht. Die Liste wird 30 Sekunden nach dem Login automatisch aktualisiert; mit Aktualisieren geht es sofort.",
+    wq_none = "Aktuell keine passenden Weltquests.",
+    wq_left = "%d Quests übrig", wq_alltime = "insgesamt: %s",
+    wq_reward = "Belohnung", wq_objectives = "Anforderungen", wq_loading = "lädt...", wq_no_obj = "noch keine Zieldaten",
+    wq_elite = "Elite", wq_time = "Verbleibende Zeit",
+    wq_tip_click = "Klick: Quest verfolgen und Karte öffnen", wq_tip_zone = "Klick: Zonenkarte öffnen",
+    wq_item = "Blut von Sargeras",
     title = "CraftHub",
     settings = "Einstellungen",
     language = "Sprache",
@@ -69,6 +95,19 @@ CH:AddLocale("core", "deDE", {
 })
 
 CH:AddLocale("core", "ruRU", {
+    minimap_show = "Показывать кнопку у миникарты",
+    mm_left = "ЛКМ: открыть / закрыть", mm_right = "ПКМ: настройки", mm_drag = "Перетащить: переместить значок",
+    wq_title = "Локальные задания",
+    wq_subtitle = "Локальные задания Legion с наградой «Кровь Саргераса»",
+    wq_refresh = "Обновить", wq_done_shown = "Выполненные: показаны", wq_done_hidden = "Выполненные: скрыты",
+    wq_updated = "Обновлено %s", wq_scanning = "Сканирование...",
+    wq_never = "Ещё не сканировалось. Список обновляется автоматически через 30 секунд после входа; нажмите «Обновить», чтобы сделать это сейчас.",
+    wq_none = "Сейчас нет подходящих локальных заданий.",
+    wq_left = "Осталось заданий: %d", wq_alltime = "за всё время: %s",
+    wq_reward = "Награда", wq_objectives = "Требования", wq_loading = "загрузка...", wq_no_obj = "данных о целях пока нет",
+    wq_elite = "Элитное", wq_time = "Осталось",
+    wq_tip_click = "Клик: отслеживать задание и открыть карту", wq_tip_zone = "Клик: открыть карту зоны",
+    wq_item = "Кровь Саргераса",
     title = "CraftHub",
     settings = "Настройки",
     language = "Язык",

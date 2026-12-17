@@ -107,7 +107,13 @@ function S:Create(parent)
     local reset = UI:CreateButton(content, 170, 26, "reset_colors")
     reset:SetPoint("TOPLEFT", 0, -y)
     reset:SetScript("OnClick", function() CH:ResetColors() end)
-    y = y + 48
+    y = y + 38
+
+    local cMM = UI:CreateCheck(content, "minimap_show", nil,
+        function() return not CH.db.minimapHidden end,
+        function(v) CH.db.minimapHidden = not v; CH.Minimap:Update() end)
+    cMM:SetPoint("TOPLEFT", 0, -y)
+    y = y + 44
 
     ------------------------------------------------------------ Price sources
     Header("price_sources")

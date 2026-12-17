@@ -23,6 +23,9 @@ local DEFAULTS = {
     useAuctionator = true,
     useOE = true,
     priceOrder = "AUCTIONATOR", -- which source is asked first: AUCTIONATOR | OE
+    minimapHidden = false,
+    minimapAngle = 210,
+    wqShowDone = true,          -- world quest tracker: show completed quests
     ahCut = false,              -- subtract the 5% auction house cut from sell prices
     colors = {
         accent = { 0.20, 0.65, 1.00, 1.00 },
@@ -215,6 +218,8 @@ SlashCmdList["CRAFTHUB"] = function(msg)
     msg = strtrim((msg or ""):lower())
     if msg == "settings" or msg == "options" then
         CH.UI:Open("__settings")
+    elseif msg == "wq" then
+        CH.UI:Open("WorldQuests")
     else
         CH.UI:Toggle()
     end

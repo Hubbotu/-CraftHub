@@ -1,9 +1,10 @@
 ## Interface: 120107
 ## Title: CraftHub
-## Notes: Core for CraftHub modules: modern UI, settings, language switching, Auctionator / Oribos Exchange price integration.
+## Notes: Core for CraftHub modules: modern UI, settings, language switching, Auctionator / Oribos Exchange price integration, Legion world quest tracker (Blood of Sargeras), minimap button.
 ## Author: ZamestoTV
-## Version: 1.0.0
+## Version: 1.1.0
 ## SavedVariables: CraftHubDB
+## SavedVariablesPerCharacter: CraftHubCharDB
 ## OptionalDeps: Auctionator, OribosExchange
 ## IconTexture: 4620676
 ## AddonCompartmentFunc: CraftHub_OnAddonCompartmentClick
@@ -18,3 +19,5 @@ Locales.lua
 Prices.lua
 UI.lua
 Settings.lua
+Minimap.lua
+WorldQuests.lua
